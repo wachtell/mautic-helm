@@ -105,6 +105,10 @@ spec:
       annotations:
         checksum/config: {{ .Values.mariadb.configuration | sha256sum }}
     spec:
+      {{- with .Values.mariadb.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       # Clean InnoDB shutdown on stop
       terminationGracePeriodSeconds: 120
       # uid/gid 1001 like the Bitnami image, so the existing data keeps its

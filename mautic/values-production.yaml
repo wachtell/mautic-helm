@@ -115,7 +115,11 @@ persistence:
 
 assets:
   build:
-    enabled: true
+    # Off since 2026-12-14: the post-upgrade job runs `npm run build`, but the
+    # mautic/mautic 7.2.4 image has no npm ("npm: not found" -> every helm upgrade
+    # ended FAILED). ckeditor.js etc. are already on the media PVC from an earlier
+    # build. Re-enable only with an image that has npm (or if the media PVC is lost).
+    enabled: false
   
 # Web pods idle at ~160Mi; a single heavy PHP request may use up to
 # memory_limit (512M), so leave headroom for a few concurrent ones.
@@ -141,6 +145,16 @@ mariadb:
   enabled: true
   image: docker.io/library/mariadb:11.8.9
   replicas: 1
+  # Never on the etcd/control-plane nodes kubeserv01-03 (2026-12-14): database
+  # writes on the etcd disk helped tip etcd into the cold-start deadlock.
+  # Only those nodes carry this label.
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: node-role.kubernetes.io/etcd
+                operator: DoesNotExist
   auth:
     database: mautic
     username: mautic

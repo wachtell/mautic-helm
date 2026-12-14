@@ -136,6 +136,8 @@ mariadb:
   enabled: true
   image: docker.io/library/mariadb:11.8.9
   replicas: 1
+  # Pod affinity for the MariaDB StatefulSet ({} = none)
+  affinity: {}
   auth:
     database: mautic
     username: mautic
