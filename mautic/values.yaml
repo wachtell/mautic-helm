@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: mautic/mautic
-  tag: "7.2.4-apache@sha256:a351673ca5365f37d498e97797c6b7a8d03d77dda9f764e31a02fa5bce31db7d"   # app-auto-update commits new pins here (repo_sync) - git pull before helm upgrade
+  tag: "7.2.4-apache@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99"   # app-auto-update commits new pins here (repo_sync) - git pull before helm upgrade
   pullPolicy: IfNotPresent
   # helm upgrade refuses a tag older than what runs (templates/_helpers.tpl downgradeGuard); true = allow
   allowDowngrade: false
